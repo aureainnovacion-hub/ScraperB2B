@@ -27,7 +27,9 @@ from fase3_borme import ejecutar_fase3_borme
 from fase4_subvenciones import ejecutar_fase4_subvenciones
 from fase5_cualificacion import ejecutar_fase5_cualificacion
 
+from dotenv import load_dotenv
 basedir = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(basedir, '.env'))
 DB_FILE = os.path.join(basedir, "leads.db")
 
 @asynccontextmanager

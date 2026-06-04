@@ -1,0 +1,169 @@
+C:\scraperB2B-main\main.py:272: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Will watch for changes in these directories: ['C:\\scraperB2B-main']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [14596] using WatchFiles
+INFO:     Started server process [16920]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for applicatiINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15208]
+WARNING:  WatchFiles detected changes in 'main.py'. Reloading...
+INFO:     Started server process [16212]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16212]
+INFO:     Started server process [5236]
+INFO:     Waiting for applicatWARNING:  WatchFiles detected changes in 'fase2_enriqueWARNING:  WatchFiles detecteINFO:     Shutting down
+INFO:     Waiting for applicatINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5236]
+WARNING:  WatchFiles detected changes in 'fase2_enriquecimiento.py'. Reloading...
+INFO:     Started server process [13532]
+INFO:     Waiting for applicatINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9932]
+WARNING:  WatchFiles detected changes in 'fase2_enriquecimiento.py'. Reloading...
+INFO:     Started server process [5612]
+INFO:     Waiting for application startup.
+INFO:     ApplWARNING:  WatchFiles detected changes in 'test_infoempresa.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3288]
+WARNING:  WatchFiles detected changes in 'test_infoempresa.py'. Reloading...
+INFO:     Started server process [16444]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16444]
+INFO:     Started server process [5004]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'test_infoempresa.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5004]
+INFO:     Started server process [7840]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'test_infoempresa.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7840]
+WARNING:  WatchFiles detected changes in 'fase2_enriquecimiento.py', 'main.py', 'test_infoempresa.py'. Reloading...
+INFO:     Started server process [17368]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [17368]
+INFO:     Started server process [17056]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'fase2_enriquecimiento.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [17056]
+WARNING:  WatchFiles detected changes in 'test_infoempresa.py'. Reloading...
+INFO:     Started server process [5948]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5948]
+INFO:     Started server process [8844]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'fase2_enriquecimiento.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8844]
+WARNING:  WatchFiles detected changes in 'test_fase2.py', 'fase3_borme.py', 'fase2_enriquecimiento.py'. Reloading...
+INFO:     Started server process [2232]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2232]
+INFO:     Started server process [11336]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'test_bdns.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11336]
+WARNING:  WatchFiles detected changes in 'test_bdns.py', 'fase4_subvenciones.py'. Reloading...
+INFO:     Started server process [7704]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7704]
+INFO:     Started server process [14600]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+g for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16980]
+INFO:     Started server process [14764]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'fase3_borme.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14764]
+WARNING:  WatchFiles detected changes in 'fase3_borme.py'. Reloading...
+INFO:     Started server process [14900]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14900]
+INFO:     Started server process [8492]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'test_bdns.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8492]
+WARNING:  WatchFiles detected changes in 'fase4_subvenciones.py', 'test_bdns.py'. Reloading...
+INFO:     Started server process [7844]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7844]
+INFO:     Started server process [16028]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.

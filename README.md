@@ -1,6 +1,6 @@
-# Leads B2B — Herramienta de Prospección
+# ScraperB2B — Prospección B2B automatizada
 
-Herramienta interna para buscar, enriquecer y analizar empresas españolas como leads B2B. Extrae automáticamente email, NIF, administrador y subvenciones recibidas para cada empresa.
+Herramienta de prospección B2B que automatiza la búsqueda, enriquecimiento y cualificación de empresas con fondos públicos. Obtiene leads desde Google Places API y los enriquece con email, NIF, administrador, subvenciones BDNS y una puntuación de relevancia 0–10.
 
 ---
 
@@ -9,111 +9,138 @@ Herramienta interna para buscar, enriquecer y analizar empresas españolas como 
 Dado un sector y una ciudad, el sistema:
 
 1. **Busca empresas** en Google Places y las guarda en la base de datos
-2. **Enriquece cada empresa** visitando su web para extraer email, NIF/CIF y LinkedIn
+2. **Enriquece cada empresa** visitando su web para extraer email, NIF/CIF, LinkedIn, Facebook y Trustpilot
 3. **Busca el administrador** en el Registro Mercantil (LibreBORME, InfoEmpresa, Einforma)
 4. **Consulta subvenciones** recibidas en la Base de Datos Nacional de Subvenciones (BDNS)
+5. **Puntúa cada lead** con una relevancia de 0 a 10
 
-Todo el proceso corre en segundo plano de forma automática. Los resultados aparecen en tiempo real en el panel de tarjetas.
+Todo el proceso corre en segundo plano de forma automática. Los resultados aparecen en tiempo real en el panel.
+
+---
+
+## Stack
+
+| Capa | Tecnología |
+|------|-----------|
+| Backend | Python 3.9+ · FastAPI · Uvicorn · SQLite |
+| Scraping | httpx · BeautifulSoup · Playwright (webs JS-heavy) |
+| Frontend | Next.js 14 · TypeScript · Tailwind CSS (export estático) |
+| Servidor | Node.js (sirve frontend + proxy al backend) |
+| Túnel | Cloudflare Tunnel (sin necesidad de Nginx) |
+
+---
+
+## Pipeline de fases
+
+```
+Google Places → F2 (scraping web) → F3 (admin BORME) → F4 (subvenciones BDNS) → F5 (puntuación)
+```
+
+| Fase | Archivo | Qué hace |
+|------|---------|----------|
+| F1 | `fase1_prospeccion.py` | Google Places API → leads básicos + rating + Maps URL |
+| F2 | `fase2_enriquecimiento.py` | Email, NIF, LinkedIn, Facebook, Trustpilot. Fallback NIF via DuckDuckGo |
+| F3 | `fase3_borme.py` | Administrador via LibreBORME → InfoEmpresa → Einforma |
+| F4 | `fase4_subvenciones.py` | Subvenciones BDNS via API oficial |
+| F5 | `fase5_cualificacion.py` | Puntuación de relevancia 0–10 |
 
 ---
 
 ## Requisitos
 
-- Python 3.10 o superior
-- Una API Key de Google Places (Google Cloud Console)
+- Python 3.9+
+- Node.js 18+
+- Cuenta Google Cloud con Places API habilitada
 
 ---
 
-## Instalación y puesta en marcha
-
-### 1. Clona o descarga el proyecto
+## Instalación local
 
 ```bash
-cd scraperB2B-main
-```
+# 1. Clonar el repositorio
+git clone https://github.com/jgarciaaurea/scraperB2B
+cd scraperB2B
 
-### 2. Instala las dependencias
-
-```bash
+# 2. Instalar dependencias Python
 pip install -r requirements.txt
+playwright install chromium
+
+# 3. Crear archivo .env
+echo "GOOGLE_PLACES_API_KEY=tu_clave_aqui" > .env
+
+# 4. Arrancar el backend
+python3 -m uvicorn main:app --host 127.0.0.1 --port 8001
+
+# 5. Build y arranque del frontend (en otra terminal)
+cd frontend
+npm install
+npm run build
+cd ..
+node server.js
 ```
 
-### 3. Crea el archivo `.env`
+Abre `http://localhost:3002`
 
-Crea un archivo llamado `.env` en la raíz del proyecto con este contenido:
+---
 
-```
-GOOGLE_PLACES_API_KEY=TU_API_KEY_AQUI
-```
-
-Para obtener la API Key:
-- Ve a [Google Cloud Console](https://console.cloud.google.com)
-- Activa la API **Places API (New)**
-- Crea una credencial de tipo "API Key"
-
-### 4. Arranca el servidor
-
-```bash
-python app.py
-```
-
-### 5. Abre el navegador
+## Estructura de archivos
 
 ```
-http://127.0.0.1:5000
+scraperB2B/
+├── main.py                    # Backend FastAPI principal
+├── fase1_prospeccion.py       # F1: Google Places
+├── fase2_enriquecimiento.py   # F2: Scraping web
+├── fase3_borme.py             # F3: Administrador BORME
+├── fase4_subvenciones.py      # F4: Subvenciones BDNS
+├── fase5_cualificacion.py     # F5: Puntuación
+├── requirements.txt
+├── server.js                  # Servidor Node.js (puerto 3002)
+├── .env                       # GOOGLE_PLACES_API_KEY (no subir)
+└── frontend/
+    ├── app/
+    │   └── page.tsx           # UI principal
+    └── out/                   # Build estático (generado)
 ```
 
 ---
 
-## Uso
+## Variables de entorno
 
-1. Escribe un **sector** (ej: `Clínicas dentales`, `Talleres mecánicos`) y una **ciudad** (ej: `Sevilla`)
-2. Pulsa **Buscar empresas**
-3. Las tarjetas aparecen de inmediato y se van rellenando solas con los datos enriquecidos
-
-### Indicadores de estado en las tarjetas
-
-| Color | Significado |
-|-------|-------------|
-| 🟠 Naranja + rueda girando | En proceso (buscando datos) |
-| 🟢 Verde + ✓ | Completado con datos |
-| 🔴 Rojo + ✗ | Completado pero sin datos encontrados |
-
-### Subvenciones
-
-Si la empresa tiene NIF y ha recibido subvenciones públicas, aparece un badge **amarillo** con el número de ayudas y el importe total acumulado consultado directamente desde la API oficial del BDNS.
+| Variable | Descripción |
+|----------|-------------|
+| `GOOGLE_PLACES_API_KEY` | Clave de Google Cloud Places API |
 
 ---
 
-## Estructura del proyecto
+## Rutas principales de la API
 
-```
-app.py                    # Servidor Flask, rutas y worker de fases
-fase1_prospeccion.py      # Búsqueda en Google Places
-fase2_enriquecimiento.py  # Scraping web (email, NIF, LinkedIn)
-fase3_borme.py            # Administrador via Registro Mercantil
-fase4_subvenciones.py     # Subvenciones via API BDNS
-templates/index.html      # Interfaz de usuario (Tailwind CSS)
-leads.db                  # Base de datos SQLite (se crea automáticamente)
-.env                      # API Keys (no incluido en el repo)
-```
+| Ruta | Método | Descripción |
+|------|--------|-------------|
+| `/api/leads` | GET | Lista paginada con filtros y estadísticas |
+| `/buscar` | POST | Nueva búsqueda (sector + ubicación) |
+| `/buscar-rapido` | GET | Repetir búsqueda del historial |
+| `/estado` | GET | Conteo de leads pendientes/completados |
+| `/lead/{id}/contacto` | POST | Actualizar estado CRM y notas |
+| `/exportar` | GET | Descargar CSV completo |
+| `/eliminar/{id}` | GET | Eliminar un lead |
+| `/eliminar_todo` | GET | Vaciar la base de datos |
 
 ---
 
-## Fuentes de datos utilizadas
+## Fuentes de datos
 
 | Dato | Fuente |
 |------|--------|
 | Empresas y teléfono | Google Places API |
-| Email y NIF | Web scraping de la propia empresa + InfoEmpresa.com |
-| LinkedIn | Web scraping de la propia empresa |
-| Administrador | LibreBORME → InfoEmpresa.com → Einforma.com |
+| Email, NIF, redes sociales | Web scraping + DuckDuckGo |
+| Administrador | LibreBORME → InfoEmpresa → Einforma |
 | Subvenciones | API oficial BDNS (infosubvenciones.es) |
 
 ---
 
 ## Notas
 
-- La base de datos se crea automáticamente en `leads.db` al arrancar
-- Si paras el servidor y lo reinicias, los leads existentes se mantienen y el procesamiento continúa donde lo dejó
-- Para vaciar todos los datos, usa el botón **Vaciar** en la interfaz
+- El archivo `.env` nunca debe subirse al repositorio.
+- La base de datos SQLite (`leads.db`) se crea automáticamente al arrancar.
+- Si se para el servidor y se reinicia, los leads existentes se mantienen y el procesamiento continúa donde lo dejó.
+- El worker de enriquecimiento se relanza automáticamente al arrancar si hay leads pendientes.

@@ -9,8 +9,10 @@ from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
 from flask import Flask, render_template, request, redirect, url_for, jsonify, Response
+from dotenv import load_dotenv
 
 basedir = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(basedir, '.env'))
 DB_FILE = os.path.join(basedir, "leads.db")
 
 from fase1_prospeccion import (
