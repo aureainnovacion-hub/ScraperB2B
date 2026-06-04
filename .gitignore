@@ -6,3 +6,14 @@ leads.db
 .claude/
 frontend/node_modules/
 frontend/.next/
+node_modules/
+package-lock.json
+package.json
+generate_readme.js
+ScraperB2B_Documentacion.docx
+backend.log
+backend.err
+frontend.log
+frontend.err
+deploy.ps1
+dist/
